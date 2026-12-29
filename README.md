@@ -28,9 +28,9 @@ Build a reproducible data platform that ingests synthetic e-commerce data from R
 - [x] PostgreSQL warehouse initialization
 - [x] Database schemas and metadata tables
 - [x] DBeaver database connectivity
-- [ ] Python database connectivity
-- [ ] Integration testing
-- [ ] Synthetic data generation
+- [x] Python database connectivity
+- [x] Integration testing
+- [x] Synthetic data generation
 - [ ] REST API source system
 - [ ] Incremental data ingestion
 - [ ] dbt transformations

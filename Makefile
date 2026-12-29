@@ -33,3 +33,21 @@ lint:
 
 format:
 	uv run ruff format .
+
+.PHONY: seed seed-large seed-reset test-generator
+
+seed:
+	uv run python scripts/seed_source.py
+
+seed-large:
+	uv run python scripts/seed_source.py --customers 10000 --products 1000 --orders 100000 --reset
+
+seed-reset:
+	uv run python scripts/seed_source.py --reset
+
+test-generator:
+	uv run pytest tests/unit/test_generator.py -v
+
+fix:
+	uv run ruff check . --fix
+	uv run ruff format .

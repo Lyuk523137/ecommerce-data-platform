@@ -27,17 +27,19 @@ def check_connection() -> dict[str, str]:
     engine = get_engine()
 
     with engine.connect() as connection:
-        result = connection.execute(
-            text(
-                """
+        result = (
+            connection.execute(
+                text(
+                    """
                 SELECT
                     current_database() AS database,
                     current_user AS username,
                     version() AS version
                 """
+                )
             )
-        ).mappings().one()
+            .mappings()
+            .one()
+        )
 
         return dict(result)
-
-

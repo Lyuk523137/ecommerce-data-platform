@@ -20,6 +20,9 @@ htmlcov/
 
 # Data and logs
 data/
+*.db
+*.sqlite
+*.sqlite3
 logs/
 *.log
 
