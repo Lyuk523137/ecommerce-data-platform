@@ -1,0 +1,71 @@
+# E-commerce Data Platform
+
+An end-to-end Data Engineering portfolio project focused on reliable data ingestion, transformation, orchestration, dimensional modeling, and analytics.
+
+## Objective
+
+Build a reproducible data platform that ingests synthetic e-commerce data from REST APIs, processes it through automated pipelines, and delivers business-ready analytical datasets.
+
+## Technology Stack
+
+- Python 3.12
+- uv
+- PostgreSQL 17
+- Docker & Docker Compose
+- SQLAlchemy & psycopg
+- FastAPI
+- Apache Airflow
+- dbt Core
+- Streamlit
+- pytest
+- GitHub Actions
+
+## Development Roadmap
+
+- [x] Python project scaffolding
+- [x] Dependency management with uv
+- [x] Docker Compose infrastructure
+- [x] PostgreSQL warehouse initialization
+- [x] Database schemas and metadata tables
+- [x] DBeaver database connectivity
+- [ ] Python database connectivity
+- [ ] Integration testing
+- [ ] Synthetic data generation
+- [ ] REST API source system
+- [ ] Incremental data ingestion
+- [ ] dbt transformations
+- [ ] Apache Airflow orchestration
+- [ ] Data quality and observability
+- [ ] Analytics dashboard
+- [ ] CI/CD and benchmarking
+
+## Data Architecture
+
+| Schema | Purpose |
+|---|---|
+| raw | Original source data |
+| staging | Cleaned and standardized data |
+| intermediate | Reusable business transformations |
+| marts | Analytical models and business metrics |
+| metadata | Pipeline execution logs and ingestion checkpoints |
+
+## Getting Started
+
+Prerequisites: Docker Desktop, Git and uv.
+
+```bash
+cp .env.example .env
+uv sync --locked
+docker compose up -d warehouse
+docker compose ps
+```
+
+## Data Privacy
+
+This is an independent personal portfolio project using synthetic or publicly available data.
+
+## Author
+
+Liubomyr Marchenko — Data Engineer
+
+[LinkedIn](https://www.linkedin.com/in/liubomyr-marchenko/)
