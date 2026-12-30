@@ -59,3 +59,27 @@ api:
 
 test-api:
 	uv run pytest tests/unit/test_source_api.py -v
+
+.PHONY: test-validator
+
+test-validator:
+	uv run pytest tests/unit/test_validator.py -v
+
+.PHONY: migrate
+
+migrate:
+	docker compose exec -T warehouse psql -U ecommerce_user -d ecommerce -v ON_ERROR_STOP=1 < database/migrations/001_create_raw_tables.sql
+
+.PHONY: ingest ingest-customers ingest-orders test-ingestion
+
+ingest:
+	uv run python scripts/run_ingestion.py
+
+ingest-customers:
+	uv run python scripts/run_ingestion.py --entity customers
+
+ingest-orders:
+	uv run python scripts/run_ingestion.py --entity orders
+
+test-ingestion:
+	uv run pytest tests/integration/test_loader.py tests/integration/test_pipeline.py -v

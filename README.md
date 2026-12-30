@@ -31,7 +31,7 @@ Build a reproducible data platform that ingests synthetic e-commerce data from R
 - [x] Python database connectivity
 - [x] Integration testing
 - [x] Synthetic data generation
-- [ ] REST API source system
+- [x] REST API source system
 - [ ] Incremental data ingestion
 - [ ] dbt transformations
 - [ ] Apache Airflow orchestration
@@ -69,3 +69,39 @@ This is an independent personal portfolio project using synthetic or publicly av
 Liubomyr Marchenko — Data Engineer
 
 [LinkedIn](https://www.linkedin.com/in/liubomyr-marchenko/)
+
+## Data Ingestion
+
+The platform implements a configuration-driven ingestion pipeline
+that extracts data from a FastAPI source system and loads it into
+PostgreSQL.
+
+### Features
+
+- HTTP extraction with cursor-based pagination
+- Automatic retries with exponential backoff
+- Strict Pydantic validation
+- Transactional batch loading
+- Idempotent PostgreSQL upserts
+- Protection against outdated source records
+- Pipeline execution tracking
+- Invalid record quarantine
+- Structured logging
+- Automated unit and integration testing
+
+### Run the pipeline
+
+    make up
+    make migrate
+
+Start the source API in a separate terminal:
+
+    make api
+
+Run ingestion:
+
+    make ingest
+
+Run automated tests:
+
+    make test
