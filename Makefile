@@ -51,3 +51,11 @@ test-generator:
 fix:
 	uv run ruff check . --fix
 	uv run ruff format .
+
+.PHONY: api test-api
+
+api:
+	uv run uvicorn ecommerce_data_platform.source_api.main:app --reload --host 127.0.0.1 --port 8000
+
+test-api:
+	uv run pytest tests/unit/test_source_api.py -v
