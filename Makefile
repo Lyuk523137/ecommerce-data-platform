@@ -94,3 +94,23 @@ update-source:
 
 test-incremental:
 	uv run pytest tests/integration/test_incremental.py -v
+
+.PHONY: dbt-debug dbt-run dbt-test dbt-build dbt-docs dbt-serve
+
+dbt-debug:
+	uv run --env-file .env dbt debug --project-dir dbt_project --profiles-dir dbt_project
+
+dbt-run:
+	uv run --env-file .env dbt run --project-dir dbt_project --profiles-dir dbt_project
+
+dbt-test:
+	uv run --env-file .env dbt test --project-dir dbt_project --profiles-dir dbt_project
+
+dbt-build:
+	uv run --env-file .env dbt build --project-dir dbt_project --profiles-dir dbt_project
+
+dbt-docs:
+	uv run --env-file .env dbt docs generate --project-dir dbt_project --profiles-dir dbt_project
+
+dbt-serve:
+	uv run --env-file .env dbt docs serve --project-dir dbt_project --profiles-dir dbt_project --host 127.0.0.1 --port 8081

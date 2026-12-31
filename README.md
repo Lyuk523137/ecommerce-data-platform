@@ -33,7 +33,7 @@ Build a reproducible data platform that ingests synthetic e-commerce data from R
 - [x] Synthetic data generation
 - [x] REST API source system
 - [x] Incremental data ingestion
-- [ ] dbt transformations
+- [x] dbt transformations
 - [ ] Apache Airflow orchestration
 - [ ] Data quality and observability
 - [ ] Analytics dashboard
@@ -105,3 +105,34 @@ Run ingestion:
 Run automated tests:
 
     make test
+
+## Analytical Data Warehouse
+
+The transformation layer is implemented using dbt Core
+and PostgreSQL.
+
+Architecture:
+
+- Raw: Python-managed source records
+- Staging: standardized source models
+- Intermediate: reusable business transformations
+- Marts: dimensional models and daily sales aggregations
+
+Features:
+
+- Configuration-driven SQL transformations
+- Automated dependency resolution
+- Shared analytical dimensions
+- Order, order item and payment fact tables
+- Referential integrity tests
+- Financial reconciliation tests
+- Generated documentation and data lineage
+
+Build and test the warehouse:
+
+    make dbt-build
+
+Generate documentation:
+
+    make dbt-docs
+    make dbt-serve

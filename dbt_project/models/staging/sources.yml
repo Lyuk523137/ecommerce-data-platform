@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: ecommerce_raw
+    schema: raw
+    description: Raw e-commerce records loaded by Python ingestion.
+
+    tables:
+      - name: customers
+      - name: products
+      - name: orders
+      - name: order_items
+      - name: payments

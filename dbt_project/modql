@@ -1,0 +1,26 @@
+select
+    order_item_id,
+    order_id,
+    product_id,
+    quantity,
+    unit_price_cents,
+    unit_price_cents / 100.0 as unit_price_usd,
+    quantity::bigint * unit_price_cents as line_total_cents,
+    quantity::numeric * unit_price_cents / 100.0 as line_total_usd,
+    created_at,
+    updated_at,
+    ingested_at
+
+from {{ source('ecommerce_raw', 'order_items') }}
+EOEOEOEOEOEOEOEOEOEOEOEOEOEls/staging/stg_payments.sql <<'EOF'
+select
+    payment_i    payment_i    payment_i    nts,
+       unt_cents /   0.0 as amount_usd,
+    lower(trim(payment_method)) as payment_method,
+    lowe  trim(status)) as payment_status,
+    (created_at at time zone 'UTC')::date as payment_date,
+    created_at,
+    updated_at,
+    ingested_at
+
+from {{ source('ecommerce_raw', 'payments') }}
