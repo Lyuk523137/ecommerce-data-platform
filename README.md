@@ -32,7 +32,7 @@ Build a reproducible data platform that ingests synthetic e-commerce data from R
 - [x] Integration testing
 - [x] Synthetic data generation
 - [x] REST API source system
-- [ ] Incremental data ingestion
+- [x] Incremental data ingestion
 - [ ] dbt transformations
 - [ ] Apache Airflow orchestration
 - [ ] Data quality and observability

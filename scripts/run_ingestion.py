@@ -1,4 +1,5 @@
 import argparse
+from datetime import timedelta
 
 import httpx
 
@@ -6,7 +7,7 @@ from ecommerce_data_platform.config import get_settings
 from ecommerce_data_platform.connectors.postgres import get_engine
 from ecommerce_data_platform.ingestion.entities import ENTITIES
 from ecommerce_data_platform.ingestion.loader import RawLoader
-from ecommerce_data_platform.ingestion.pipeline import ingest_entity
+from ecommerce_data_platform.ingestion.pipeline import ingest_incremental
 
 
 def main() -> None:
@@ -29,6 +30,19 @@ def main() -> None:
         metavar="1-500",
     )
 
+    parser.add_argument(
+        "--full",
+        action="store_true",
+        help="Ignore the existing watermark and extract all records.",
+    )
+
+    parser.add_argument(
+        "--lookback-minutes",
+        type=int,
+        default=5,
+        help="Overlap between incremental extraction windows.",
+    )
+
     args = parser.parse_args()
 
     settings = get_settings()
@@ -46,12 +60,14 @@ def main() -> None:
         timeout=30.0,
     ) as client:
         for entity in entities:
-            result = ingest_entity(
+            result = ingest_incremental(
                 client,
                 engine,
                 loader,
                 entity,
                 page_size=args.page_size,
+                full=args.full,
+                lookback=timedelta(minutes=args.lookback_minutes),
             )
 
             results.append(result)

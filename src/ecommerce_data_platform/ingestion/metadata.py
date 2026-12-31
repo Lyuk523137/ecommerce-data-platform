@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Literal
 from uuid import UUID, uuid4
 
@@ -116,7 +117,12 @@ def finish_run(
     run_id: UUID,
     status: Literal["success", "failed"],
     error_message: str | None = None,
+    *,
+    checkpoint: tuple[str, datetime] | None = None,
 ) -> None:
+
+    if checkpoint is not None and status != "success":
+        raise ValueError("Cannot advance watermark for a failed run.")
 
     with engine.begin() as connection:
         connection.execute(
@@ -134,3 +140,46 @@ def finish_run(
                 "error_message": error_message,
             },
         )
+
+        if checkpoint is not None:
+            source_name, watermark = checkpoint
+
+            connection.execute(
+                text("""
+                    INSERT INTO metadata.ingestion_watermarks AS w (
+                        source_name,
+                        last_successful_at
+                    )
+                    VALUES (
+                        :source_name,
+                        :watermark
+                    )
+                    ON CONFLICT (source_name)
+                    DO UPDATE SET
+                        last_successful_at =
+                            EXCLUDED.last_successful_at,
+                        updated_at = NOW()
+                    WHERE EXCLUDED.last_successful_at
+                        > w.last_successful_at
+                """),
+                {
+                    "source_name": source_name,
+                    "watermark": watermark,
+                },
+            )
+
+
+def get_watermark(
+    engine: Engine,
+    source_name: str,
+) -> datetime | None:
+
+    with engine.connect() as connection:
+        return connection.execute(
+            text("""
+                SELECT last_successful_at
+                FROM metadata.ingestion_watermarks
+                WHERE source_name = :source_name
+            """),
+            {"source_name": source_name},
+        ).scalar_one_or_none()

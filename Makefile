@@ -83,3 +83,14 @@ ingest-orders:
 
 test-ingestion:
 	uv run pytest tests/integration/test_loader.py tests/integration/test_pipeline.py -v
+
+.PHONY: ingest-full update-source test-incremental
+
+ingest-full:
+	uv run python scripts/run_ingestion.py --full
+
+update-source:
+	uv run python scripts/update_source.py
+
+test-incremental:
+	uv run pytest tests/integration/test_incremental.py -v
