@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+.venv
+data/
+.pytest_cache
+.ruff_cache
+.mypy_cache
+**/__pycache__
+**/*.pyc
+dbt_project/target/
+dbt_project/logs/
+dbt_project/dbt_packages/
+dbt_project/.user.yml
+airflow/logs/

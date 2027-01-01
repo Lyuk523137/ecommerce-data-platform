@@ -114,3 +114,26 @@ dbt-docs:
 
 dbt-serve:
 	uv run --env-file .env dbt docs serve --project-dir dbt_project --profiles-dir dbt_project --host 127.0.0.1 --port 8081
+
+AIRFLOW_COMPOSE = docker compose -f docker-compose.yml -f docker-compose.airflow.yml
+
+.PHONY: airflow-up airflow-down airflow-logs airflow-status airflow-password airflow-dags
+
+airflow-up:
+	$(AIRFLOW_COMPOSE) build airflow
+	$(AIRFLOW_COMPOSE) up -d --no-build airflow source-api
+
+airflow-down:
+	$(AIRFLOW_COMPOSE) stop airflow airflow-db source-api
+
+airflow-logs:
+	$(AIRFLOW_COMPOSE) logs -f airflow
+
+airflow-status:
+	$(AIRFLOW_COMPOSE) ps
+
+airflow-password:
+	$(AIRFLOW_COMPOSE) exec airflow cat /opt/airflow/simple_auth_manager_passwords.json.generated
+
+airflow-dags:
+	$(AIRFLOW_COMPOSE) exec airflow airflow dags list

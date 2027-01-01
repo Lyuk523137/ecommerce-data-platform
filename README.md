@@ -34,7 +34,7 @@ Build a reproducible data platform that ingests synthetic e-commerce data from R
 - [x] REST API source system
 - [x] Incremental data ingestion
 - [x] dbt transformations
-- [ ] Apache Airflow orchestration
+- [x] Apache Airflow orchestration
 - [ ] Data quality and observability
 - [ ] Analytics dashboard
 - [ ] CI/CD and benchmarking
@@ -136,3 +136,27 @@ Generate documentation:
 
     make dbt-docs
     make dbt-serve
+
+## Apache Airflow Orchestration
+
+The platform uses Apache Airflow with LocalExecutor
+to orchestrate incremental ingestion and dbt transformations.
+
+Features:
+
+- Hourly scheduled DAG execution
+- Source API health checks
+- Persistent ingestion watermarks
+- Automatic task retries
+- Task dependency management
+- dbt transformation and data quality tests
+- Independent Airflow metadata database
+- Docker-based infrastructure
+
+Start the platform:
+
+    make airflow-up
+
+Airflow dashboard:
+
+    http://localhost:8080

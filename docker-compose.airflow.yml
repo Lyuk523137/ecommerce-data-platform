@@ -1,0 +1,104 @@
+services:
+
+  source-api:
+    image: ecommerce-platform-airflow:local
+    working_dir: /opt/project
+
+    entrypoint:
+      - /opt/project/.venv/bin/python
+      - -m
+      - uvicorn
+
+    command:
+      - ecommerce_data_platform.source_api.main:app
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "8000"
+
+    volumes:
+      - ./data:/opt/project/data
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    restart: unless-stopped
+
+
+  airflow-db:
+    image: postgres:17-alpine
+
+    environment:
+      POSTGRES_DB: airflow
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow_local_dev_only
+
+    volumes:
+      - airflow_metadata:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airflow -d airflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+    restart: unless-stopped
+
+
+  airflow:
+    image: ecommerce-platform-airflow:local
+
+    build:
+      context: .
+      dockerfile: airflow/Dockerfile
+
+    command: standalone
+
+    env_file:
+      - .env
+
+    environment:
+      AIRFLOW_HOME: /opt/airflow
+
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow_local_dev_only@airflow-db:5432/airflow
+
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+      AIRFLOW__CORE__PARALLELISM: "4"
+
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+
+      AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://localhost:8080/execution/
+
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS: "admin:admin"
+
+      POSTGRES_HOST: warehouse
+      POSTGRES_PORT: "5432"
+
+      SOURCE_API_URL: http://source-api:8000
+
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags:ro
+      - airflow_home:/opt/airflow
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    depends_on:
+      airflow-db:
+        condition: service_healthy
+
+      warehouse:
+        condition: service_healthy
+
+      source-api:
+        condition: service_started
+
+    restart: unless-stopped
+
+
+volumes:
+  airflow_metadata:
+  airflow_home:

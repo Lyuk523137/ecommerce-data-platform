@@ -43,6 +43,12 @@ def main() -> None:
         help="Overlap between incremental extraction windows.",
     )
 
+    parser.add_argument(
+        "--fail-on-rejected",
+        action="store_true",
+        help="Exit with an error if any records are rejected.",
+    )
+
     args = parser.parse_args()
 
     settings = get_settings()
@@ -94,6 +100,8 @@ def main() -> None:
         f"skipped={sum(r.skipped for r in results):5} "
         f"rejected={sum(r.rejected for r in results):5}"
     )
+    if args.fail_on_rejected and any(result.rejected > 0 for result in results):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
